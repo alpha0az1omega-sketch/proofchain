@@ -18,3 +18,4 @@ reports/violation_test.json
 node_modules/
 package.json
 package-lock.json
+.env

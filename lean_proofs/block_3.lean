@@ -1,0 +1,1 @@
+theorem supply_at_block_3 : 500000 <= 1000000 := by decide

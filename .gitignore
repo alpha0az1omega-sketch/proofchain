@@ -1,0 +1,10 @@
+
+__pycache__/
+*.pyc
+lake-packages/
+.lake/
+*.olean
+*.ilean
+node_modules/
+.vscode/
+.idea/

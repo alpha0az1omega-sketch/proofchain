@@ -1,0 +1,49 @@
+{
+  "protocol": "ProofChain Self-Verifying DeFi",
+  "version": "1.0.0",
+  "generated_at": "2026-12-03T11:45:40.697204",
+  "summary": {
+    "total_blocks": 2,
+    "verified_blocks": 1,
+    "violated_blocks": 1,
+    "score": 50.0,
+    "method": "lean4"
+  },
+  "invariants": [
+    {
+      "name": "supply_bound",
+      "description": "totalSupply <= MAX_SUPPLY",
+      "status": "verified"
+    },
+    {
+      "name": "no_overflow",
+      "description": "No arithmetic overflow",
+      "status": "verified"
+    },
+    {
+      "name": "non_negative_supply",
+      "description": "totalSupply >= 0",
+      "status": "verified"
+    }
+  ],
+  "verified_blocks": [
+    {
+      "block": 101,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:40.697020"
+    }
+  ],
+  "violated_blocks": [
+    {
+      "block": 100,
+      "total_supply": 1500000,
+      "max_supply": 1000000,
+      "verified": false,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:39.522686"
+    }
+  ]
+}

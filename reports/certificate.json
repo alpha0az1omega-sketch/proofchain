@@ -1,0 +1,112 @@
+{
+  "protocol": "ProofChain Self-Verifying DeFi",
+  "version": "1.0.0",
+  "generated_at": "2026-12-03T11:45:36.592655",
+  "summary": {
+    "total_blocks": 10,
+    "verified_blocks": 10,
+    "violated_blocks": 0,
+    "score": 100.0,
+    "method": "lean4"
+  },
+  "invariants": [
+    {
+      "name": "supply_bound",
+      "description": "totalSupply <= MAX_SUPPLY",
+      "status": "verified"
+    },
+    {
+      "name": "no_overflow",
+      "description": "No arithmetic overflow",
+      "status": "verified"
+    },
+    {
+      "name": "non_negative_supply",
+      "description": "totalSupply >= 0",
+      "status": "verified"
+    }
+  ],
+  "verified_blocks": [
+    {
+      "block": 0,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:24.215314"
+    },
+    {
+      "block": 1,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:25.408111"
+    },
+    {
+      "block": 2,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:26.692028"
+    },
+    {
+      "block": 3,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:28.342513"
+    },
+    {
+      "block": 4,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:29.653297"
+    },
+    {
+      "block": 5,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:30.914853"
+    },
+    {
+      "block": 6,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:32.577764"
+    },
+    {
+      "block": 7,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:33.984018"
+    },
+    {
+      "block": 8,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:35.383575"
+    },
+    {
+      "block": 9,
+      "total_supply": 500000,
+      "max_supply": 1000000,
+      "verified": true,
+      "method": "lean4",
+      "timestamp": "2026-12-03T11:45:36.591544"
+    }
+  ],
+  "violated_blocks": []
+}

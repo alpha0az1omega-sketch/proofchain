@@ -8,11 +8,12 @@ def main():
         sys.exit(1)
     with open('MANIFEST.json') as f:
         manifest = json.load(f)
-    print(f"Verifying ProofChain v{manifest['version']}...")
-    print(f"Manifest hash: {manifest['manifest_hash']}")
+    print(f"Verifying ProofChain v{manifest.get('version', 'unknown')}...")
+    if 'manifest_hash' in manifest:
+        print(f"Manifest hash: {manifest['manifest_hash']}")
     print()
     all_ok = True
-    for filepath, info in manifest['files'].items():
+    for filepath, info in manifest.get('files', {}).items():
         if not os.path.exists(filepath):
             print(f'FAIL: {filepath} not found')
             all_ok = False
@@ -20,8 +21,8 @@ def main():
         with open(filepath, 'rb') as f:
             content = f.read()
         sha256 = hashlib.sha256(content).hexdigest()
-        if sha256 == info['sha256']:
-            print(f'OK: {filepath} ({info["size"]} bytes)')
+        if sha256 == info.get('sha256', ''):
+            print(f'OK: {filepath} ({info.get("size", "?")} bytes)')
         else:
             print(f'FAIL: {filepath} hash mismatch')
             all_ok = False

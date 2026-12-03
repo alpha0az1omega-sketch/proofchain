@@ -49,6 +49,7 @@
     }
   },
   "gpg_key": "27D7D0E98A47D4A27124CC53EEC3D5AE9D2E2290",
+  "manifest_hash": "16f35e6e37cff32f2ab31946f8cf5203a1055cfede33b453685be454bb960aa0",
   "protocol": "ProofChain",
   "version": "1.0.0"
 }

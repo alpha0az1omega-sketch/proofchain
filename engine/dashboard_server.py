@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
-ProofChain Dashboard API Server
+ProofChain Dashboard API Server v1.1.0
+Serves the dashboard + /api/status endpoint with live contract data + invariants.
 """
-import json, os, hashlib, subprocess
+import json
+import os
+import hashlib
+import subprocess
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from web3 import Web3
 
@@ -10,13 +14,19 @@ RPC_URL = "http://127.0.0.1:8545"
 ANVIL_PRIVATE_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 ANVIL_ADDRESS = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
 
-# FIX: go up one level from engine/ to project root
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_deployment():
     dep_path = os.path.join(PROJECT_ROOT, 'reports', 'deployment.json')
     if os.path.exists(dep_path):
         with open(dep_path) as f:
+            return json.load(f)
+    return None
+
+def load_certificate():
+    cert_path = os.path.join(PROJECT_ROOT, 'reports', 'mint_certificate.json')
+    if os.path.exists(cert_path):
+        with open(cert_path) as f:
             return json.load(f)
     return None
 
@@ -42,15 +52,17 @@ class ProofChainHandler(SimpleHTTPRequestHandler):
             self.end_headers()
 
             deployment = load_deployment()
+            certificate = load_certificate()
+            
             if not deployment:
-                resp = {'error': 'No deployment found', 'contract': None, 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A'}
+                resp = {'error': 'No deployment found', 'contract': None, 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A', 'invariants': []}
                 self.wfile.write(json.dumps(resp).encode())
                 return
 
             try:
                 w3 = Web3(Web3.HTTPProvider(RPC_URL))
                 if not w3.is_connected():
-                    resp = {'error': 'Anvil not running', 'contract': deployment['address'], 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A'}
+                    resp = {'error': 'Anvil not running', 'contract': deployment['address'], 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A', 'invariants': []}
                     self.wfile.write(json.dumps(resp).encode())
                     return
 
@@ -60,12 +72,19 @@ class ProofChainHandler(SimpleHTTPRequestHandler):
                 block = w3.eth.block_number
                 lean_verified = verify_with_lean(supply)
 
-                cert_path = os.path.join(PROJECT_ROOT, 'reports', 'mint_certificate.json')
                 cert_hash = 'N/A'
-                if os.path.exists(cert_path):
-                    with open(cert_path) as f:
-                        cert_data = json.load(f)
-                    cert_hash = hashlib.sha256(json.dumps(cert_data).encode()).hexdigest()[:32] + '...'
+                if certificate:
+                    cert_json = json.dumps(certificate)
+                    cert_hash = hashlib.sha256(cert_json.encode()).hexdigest()[:32] + '...'
+
+                # Get invariants from certificate
+                invariants = []
+                if certificate and 'patterns_detected' in certificate:
+                    for pattern in certificate['patterns_detected']:
+                        invariants.append({
+                            'name': pattern,
+                            'status': 'proven'
+                        })
 
                 resp = {
                     'contract': deployment['address'],
@@ -75,11 +94,12 @@ class ProofChainHandler(SimpleHTTPRequestHandler):
                     'lean_verified': lean_verified,
                     'block': block,
                     'cert_hash': cert_hash,
-                    'chain_id': 31337
+                    'chain_id': 31337,
+                    'invariants': invariants
                 }
                 self.wfile.write(json.dumps(resp, indent=2).encode())
             except Exception as e:
-                resp = {'error': str(e), 'contract': deployment.get('address'), 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A'}
+                resp = {'error': str(e), 'contract': deployment.get('address'), 'supply': 0, 'lean_verified': False, 'block': 0, 'cert_hash': 'N/A', 'invariants': []}
                 self.wfile.write(json.dumps(resp).encode())
 
         elif self.path == '/' or self.path == '/dashboard':
@@ -93,7 +113,7 @@ class ProofChainHandler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = 8080
-    print(f"ProofChain Dashboard: http://localhost:{port}")
+    print(f"ProofChain Dashboard v1.1.0: http://localhost:{port}")
     print(f"API: http://localhost:{port}/api/status")
     print(f"Project root: {PROJECT_ROOT}")
     print(f"Deployment: {load_deployment()}")

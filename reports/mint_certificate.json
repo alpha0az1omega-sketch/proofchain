@@ -1,11 +1,19 @@
 {
   "protocol": "ProofChain",
+  "version": "1.1.0",
   "network": "anvil-local",
-  "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-  "tx_hash": "089fdfd03eac9a7f0a9c861afdd6ce00577c87d99fb04681d814b58870fd186f",
-  "block": 3,
+  "contract": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "tx_hash": "3f61ce82973ca5c7cf11060cbb907d796d5bae2a9591d02c8f8aef3de157e837",
+  "block": 4,
   "supply_after_mint": 100000,
+  "invariants_generated": 2,
+  "patterns_detected": [
+    "Generic_monotonicIncrease",
+    "ERC20_maxSupply"
+  ],
+  "invariants_proven": true,
   "lean4_verified": true,
   "lean4_proof": "lean_proofs/mint_check.lean",
+  "generated_lean_file": "lean_proofs/generated_invariants.lean",
   "invariant": "supply <= 1,000,000"
 }

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProofChain - Live Verification Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f8f9fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+        
+        header {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        h1 .logo { color: #059669; }
+        .subtitle {
+            color: #64748b;
+            font-size: 16px;
+            font-weight: 400;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .card h3 {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .metric {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .metric-label {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .metric.mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #475569;
+            word-break: break-all;
+        }
+        
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .status-pass {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+        .status-fail {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        .status-pending {
+            background: #fffbeb;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        
+        .lean-proof {
+            background: #f1f5f9;
+            border-left: 3px solid #059669;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #334155;
+            margin: 12px 0;
+        }
+        .lean-proof .keyword { color: #7c3aed; font-weight: 600; }
+        .lean-proof .number { color: #059669; }
+        .lean-proof .tactic { color: #0284c7; font-style: italic; }
+        
+        .log {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            gap: 12px;
+        }
+        .log-entry:last-child { border-bottom: none; }
+        .log-time {
+            color: #94a3b8;
+            min-width: 80px;
+        }
+        .log-pass { color: #059669; }
+        .log-fail { color: #dc2626; }
+        .log-info { color: #0284c7; }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #475569;
+            margin-right: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .footer a { color: #059669; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="logo">⛓️</span> ProofChain <span style="font-weight:400;color:#64748b;font-size:18px;">Self-Verifying DeFi</span></h1>
+            <p class="subtitle">Real-time Lean 4 formal verification of on-chain invariants</p>
+            <div style="margin-top:16px;">
+                <span class="badge">Anvil Local</span>
+                <span class="badge">Chain ID: 31337</span>
+                <span class="badge">Lean 4 + decide</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Contract Address</h3>
+                <div class="metric mono" id="contract-address">Loading...</div>
+                <div class="metric-label">SelfVerifyingToken · Deployed on Anvil</div>
+            </div>
+
+            <div class="card">
+                <h3>Total Supply</h3>
+                <div class="metric" id="total-supply">0</div>
+                <div class="metric-label">MAX_SUPPLY: 1,000,000 tokens</div>
+            </div>
+
+            <div class="card">
+                <h3>Verification Status</h3>
+                <div class="metric" id="verification-status">
+                    <span class="status status-pending"><span class="status-dot"></span>CHECKING</span>
+                </div>
+                <div class="metric-label">Invariant: totalSupply ≤ MAX_SUPPLY</div>
+            </div>
+
+            <div class="card">
+                <h3>Lean 4 Formal Proof</h3>
+                <div class="lean-proof" id="lean-proof">
+                    <span class="keyword">theorem</span> supply_check : <span class="number" id="current-supply">0</span> ≤ <span class="number">1000000</span> := <span class="keyword">by</span> <span class="tactic">decide</span>
+                </div>
+                <div class="metric-label" id="lean-status">Status: Pending verification</div>
+            </div>
+
+            <div class="card">
+                <h3>Latest Certificate</h3>
+                <div class="metric mono" id="cert-hash" style="font-size:12px;">Loading...</div>
+                <div class="metric-label" id="cert-block">Block: -</div>
+            </div>
+
+            <div class="card">
+                <h3>Blocks Verified</h3>
+                <div class="metric" id="blocks-verified">0</div>
+                <div class="metric-label">Consecutive Lean 4 verified blocks</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Verification Log</h3>
+            <div class="log" id="log">
+                <div class="log-entry">
+                    <span class="log-time">[init]</span>
+                    <span class="log-info">Dashboard initialized. Waiting for data...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>ProofChain v1.0 · Built by Zacharie SYLLA · <a href="https://github.com/alpha0az1omega-sketch/proofchain">GitHub</a></p>
+            <p style="margin-top:8px;font-size:11px;">Auto-refreshes every 5 seconds · Lean 4 proofs generated in real-time</p>
+        </div>
+    </div>
+
+    <script>
+        let blocksVerified = 0;
+        let lastSupply = null;
+
+        function addLog(time, msg, type) {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = '<span class="log-time">[' + time + ']</span> <span class="log-' + type + '">' + msg + '</span>';
+            log.insertBefore(entry, log.firstChild);
+            if (log.children.length > 50) log.removeChild(log.lastChild);
+        }
+
+        async function refreshData() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+
+                if (data.error) {
+                    addLog(new Date().toLocaleTimeString(), 'API Error: ' + data.error, 'fail');
+                    return;
+                }
+
+                document.getElementById('contract-address').textContent = data.contract || 'N/A';
+                document.getElementById('total-supply').textContent = (data.supply || 0).toLocaleString();
+                document.getElementById('current-supply').textContent = data.supply || 0;
+
+                const statusEl = document.getElementById('verification-status');
+                if (data.lean_verified === true) {
+                    statusEl.innerHTML = '<span class="status status-pass"><span class="status-dot"></span>VERIFIED</span>';
+                    document.getElementById('lean-status').textContent = 'Status: PASS (decide tactic)';
+                    if (data.supply !== lastSupply && data.supply !== undefined) {
+                        blocksVerified++;
+                        addLog(new Date().toLocaleTimeString(), 'Block ' + data.block + ': supply=' + data.supply.toLocaleString() + ' ≤ 1,000,000 ✓', 'pass');
+                        lastSupply = data.supply;
+                    }
+                } else if (data.lean_verified === false && data.supply !== undefined) {
+                    statusEl.innerHTML = '<span class="status status-fail"><span class="status-dot"></span>VIOLATED</span>';
+                    document.getElementById('lean-status').textContent = 'Status: FAIL - Invariant broken!';
+                    addLog(new Date().toLocaleTimeString(), 'VIOLATION: supply=' + data.supply + ' > 1,000,000', 'fail');
+                }
+
+                document.getElementById('blocks-verified').textContent = blocksVerified;
+                document.getElementById('cert-hash').textContent = data.cert_hash || 'N/A';
+                document.getElementById('cert-block').textContent = 'Block: ' + (data.block || '-');
+
+            } catch (e) {
+                addLog(new Date().toLocaleTimeString(), 'Fetch error: ' + e.message, 'fail');
+            }
+        }
+
+        refreshData();
+        setInterval(refreshData, 5000);
+    </script>
+</body>
+</html>

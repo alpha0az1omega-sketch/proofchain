@@ -1,0 +1,15 @@
+{
+  "project": "TestToken",
+  "audit_date": "2026-12-03T11:22:40.099226",
+  "auditor": "ProofChain Engine v1.0",
+  "results": [
+    {
+      "contract": "TestToken",
+      "invariant": "supply_bound",
+      "verified": true,
+      "output": "",
+      "timestamp": "2026-12-03T11:22:40.098494"
+    }
+  ],
+  "score": 100.0
+}

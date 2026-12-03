@@ -8,3 +8,13 @@ lake-packages/
 node_modules/
 .vscode/
 .idea/
+# Lean artifacts
+lean_proofs/block_*.lean
+lean_proofs/temp_proof.lean
+# Generated reports
+reports/certificate.json
+reports/violation_test.json
+# Node
+node_modules/
+package.json
+package-lock.json

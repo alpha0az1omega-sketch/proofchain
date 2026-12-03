@@ -1,0 +1,11 @@
+{
+  "protocol": "ProofChain",
+  "network": "anvil-local",
+  "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "tx_hash": "089fdfd03eac9a7f0a9c861afdd6ce00577c87d99fb04681d814b58870fd186f",
+  "block": 3,
+  "supply_after_mint": 100000,
+  "lean4_verified": true,
+  "lean4_proof": "lean_proofs/mint_check.lean",
+  "invariant": "supply <= 1,000,000"
+}

@@ -1,21 +1,36 @@
+# Secrets
+.env
+wallet/
 
+# Python
 __pycache__/
 *.pyc
+*.pyo
+
+# Lean
 lake-packages/
 .lake/
 *.olean
 *.ilean
-node_modules/
-.vscode/
-.idea/
-# Lean artifacts
 lean_proofs/block_*.lean
 lean_proofs/temp_proof.lean
+lean_proofs/dashboard_check.lean
+lean_proofs/mint_check.lean
+
 # Generated reports
 reports/certificate.json
 reports/violation_test.json
+reports/TestToken_audit.json
+
 # Node
 node_modules/
 package.json
 package-lock.json
-.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

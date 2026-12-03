@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ff88"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <text x="80" y="180" font-family="monospace" font-size="72" font-weight="bold" fill="url(#accent)">ProofChain</text>
+  <text x="80" y="240" font-family="sans-serif" font-size="32" fill="#888">Self-Verifying DeFi</text>
+  <rect x="80" y="300" width="1120" height="200" rx="12" fill="#111" stroke="#333" stroke-width="2"/>
+  <text x="120" y="360" font-family="monospace" font-size="24" fill="#00ff88">theorem supply_check : 100000 &lt;= 1000000 := by decide</text>
+  <text x="120" y="410" font-family="monospace" font-size="20" fill="#666">Status: VERIFIED ✓</text>
+  <text x="120" y="450" font-family="monospace" font-size="20" fill="#666">Blocks verified: 10/10</text>
+  <text x="120" y="490" font-family="monospace" font-size="18" fill="#444">No audits. No trust. Just math.</text>
+  <text x="80" y="580" font-family="monospace" font-size="16" fill="#555">Lean 4 + Solidity + Anvil + web3.py  ·  Bitcoin-anchored  ·  GPG-signed</text>
+</svg>

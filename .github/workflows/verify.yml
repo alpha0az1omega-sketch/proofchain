@@ -1,10 +1,6 @@
 name: ProofChain CI
 
-on:
-  push:
-    branches: [master, main]
-  pull_request:
-    branches: [master, main]
+on: [push, pull_request]
 
 jobs:
   verify-manifest:
@@ -14,53 +10,62 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Verify manifest integrity
-        run: python3 scripts/verify_manifest.py
+      - name: Verify manifest
+        run: |
+          python3 scripts/verify_manifest.py
 
-  lean-proof:
+  lean-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - name: Install Lean 4
+        run: |
+          curl -sSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: Compile Lean proofs
         run: |
           for f in lean_proofs/*.lean; do
-            echo "Checking $f..."
+            echo "Compiling $f..."
             lean "$f" || exit 1
           done
-        continue-on-error: false
 
-  compile-solidity:
+  solidity-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: solc-select/setup-solc@v1
-        with:
-          solc-version: '0.8.20'
-      - name: Compile contract
+      - name: Install solc
         run: |
-          mkdir -p build
-          solc --bin --abi --optimize -o build/ contracts/SelfVerifyingToken.sol
-          ls -la build/
+          pip3 install solc-select
+          solc-select install 0.8.20
+          solc-select use 0.8.20
+      - name: Compile Solidity
+        run: |
+          solc --bin --abi contracts/SelfVerifyingToken.sol
 
-  gpg-signature:
+  gpg-check:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - name: Verify GPG signatures
+      - name: Check GPG signatures (informational)
         run: |
           git log --show-signature -1 | tee /tmp/sig.txt
-          grep -q "Good signature" /tmp/sig.txt || echo "WARNING: signature not verified (key not in CI)"
+          grep -q "Good signature" /tmp/sig.txt && echo "GPG signature verified" || echo "GPG key not in runner (expected)"
 
   ots-check:
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check OTS file exists and is valid
+      - name: Check OTS file (informational)
         run: |
           pip install opentimestamps-client
-          test -f MANIFEST.json.ots && echo "OTS attestation present"
-          ots info MANIFEST.json.ots || true
+          if [ -f MANIFEST.json.ots ]; then
+            echo "OTS attestation present"
+            ots info MANIFEST.json.ots || echo "OTS verification pending (Bitcoin block not yet mined)"
+          else
+            echo "No OTS file yet"
+          fi

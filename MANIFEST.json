@@ -1,20 +1,25 @@
 {
   "author": "Zacharie SYLLA <alpha0az1omega@gmail.com>",
-  "created_at": "2026-12-03T12:40:00Z",
+  "created_at": "2026-12-03T14:00:00Z",
   "files": {
+    "README.md": {
+      "sha256": "197604ffa22bfe14df1eb495e16e99ccf4fcfb6f02090703c0fa948c95159645",
+      "size": 4636,
+      "status": "verified"
+    },
     "contracts/SelfVerifyingToken.sol": {
       "sha256": "d228fdef06243e3a92f9840af4785cbc0438af5743b5140f5fa64ad44e4715e8",
       "size": 1257,
       "status": "verified"
     },
     "dashboard.html": {
-      "sha256": "ed810546470ff4ed95fc3bfbf9d9b594b81b0cb516fb0fb1da4d3f9141b503a4",
-      "size": 11029,
+      "sha256": "fb8fec746378b1103c601d042e228d21a870c508b457bad8036ab4e158940bb3",
+      "size": 11140,
       "status": "verified"
     },
     "engine/dashboard_server.py": {
-      "sha256": "2495df707b24dfd4f1dbcc3336eb05c5a51ab4fa24834952f0f1ec29eea90cb4",
-      "size": 4211,
+      "sha256": "cbc7774b17d733160ae75bfe7489d02d216aa6b6c7fedad8771430ca81d4e623",
+      "size": 4881,
       "status": "verified"
     },
     "engine/deploy_local.py": {
@@ -22,9 +27,19 @@
       "size": 2804,
       "status": "verified"
     },
+    "engine/invariant_generator.py": {
+      "sha256": "e109d89ef308e8450a91e4c1bf2e54823bc237dc85c3c3322686542cdd1e4c0e",
+      "size": 6820,
+      "status": "verified"
+    },
     "engine/mint_local.py": {
-      "sha256": "caad6e22aac139bfdba7cd9a9e67ad8bf336313b88c136dfc3159f997356de8f",
-      "size": 2450,
+      "sha256": "5f85824f53d8974416d84c56e02db92c6995e26afc735853bd71a561e91829f1",
+      "size": 3641,
+      "status": "verified"
+    },
+    "engine/run_all.py": {
+      "sha256": "4c747b96e50570cc74a95f2f476cc28e11eb450e1eaec3cfa428c5aa5e01bff2",
+      "size": 5952,
       "status": "verified"
     },
     "engine/runtime_verifier.py": {
@@ -32,24 +47,29 @@
       "size": 4929,
       "status": "verified"
     },
-    "lean_proofs/dashboard_check.lean": {
-      "sha256": "c2588fd45383a9e0e3ddc9ea8a10ed4b4622d7819b5133435c50edebb226a2d3",
-      "size": 54,
+    "lean_proofs/generated_invariants.lean": {
+      "sha256": "87a2056e6c0b25edec32ee8a6c5ad8a6cf02950e5e68bc2fd3d9aada4ca51927",
+      "size": 559,
       "status": "verified"
     },
     "reports/deployment.json": {
-      "sha256": "c987edbce1be192d1e43ebbad13657e47dc430c1bc8b978690c1544dd459aace",
-      "size": 2886,
+      "sha256": "eee6507ddbf48f7b01f9fc86635e6e76e892824b32b1ab21c5b46fc8b31bf2e5",
+      "size": 2888,
       "status": "verified"
     },
     "reports/mint_certificate.json": {
-      "sha256": "b4fb482cb98d9a47c07adefce1318060a99e519fe57a51bbe160a2e6baf965b4",
-      "size": 356,
+      "sha256": "ea145b616499cb6b8e03741209a8b8b8187b23aa5c3254d99e482eaa3c2fba0f",
+      "size": 587,
+      "status": "verified"
+    },
+    "scripts/verify_manifest.py": {
+      "sha256": "9348f0611b89889dd71001900d29575a7c743698272d6e69eaafeed3a1c3ac04",
+      "size": 1247,
       "status": "verified"
     }
   },
   "gpg_key": "27D7D0E98A47D4A27124CC53EEC3D5AE9D2E2290",
-  "manifest_hash": "16f35e6e37cff32f2ab31946f8cf5203a1055cfede33b453685be454bb960aa0",
+  "manifest_hash": "6930e69315dfc06df3cd741f4c0e7d0d9d75ddbf677c09b81a814c8dfcb66ebd",
   "protocol": "ProofChain",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
